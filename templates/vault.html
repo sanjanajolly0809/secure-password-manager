@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Vault</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Password Manager</h1>
+    <h2>Save a Password</h2>
+
+    <a href="/generate" class="button-link">Generate Strong Password</a>
+
+    <br><br>
+
+    <form method="POST">
+
+        <label>Website:</label>
+        <input type="text" name="website" required>
+
+        <label>Account Username:</label>
+        <input type="text" name="account_username" required>
+
+        <label>Password:</label>
+        <input type="text" name="password" value="{{ generated_password }}" required>
+
+        <button type="submit">Save Password</button>
+
+    </form>
+
+    <br>
+
+    <a href="/view">View Saved Passwords</a>
+    <br><br>
+    <a href="/dashboard">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
